@@ -608,16 +608,18 @@ DIGNA_SOURCE_LOGIN_TIMEOUT_SEC = 30
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | パラメーター | 値 | 注意 |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64 エンコードされた鍵 | digna リポジトリに保存された機密値を暗号化します |
 
-!!! warning "config.toml を保護する"
+!!! warning "独自の鍵を生成し、config.toml を保護する"
 
-    この鍵は固定値で、すべての digna インストールで同一であり、リポジトリ内の機密値を復号するのはこの鍵です。`config.toml` へのアクセスを digna を実行するアカウントに限定し、バージョン管理や共有ドライブには置かず、リポジトリ本体より安全性の低い場所に保管されるバックアップからは除外してください。
+    上記の値はプレースホルダーであり、使用できる鍵ではありません。digna を初めて起動する前に `./digna crypt gen-key` を実行し、プレースホルダーを出力された鍵に置き換えてください。鍵の設定は一度だけにしてください。後から変更すると、リポジトリにすでに保存されているすべてのシークレットが読み取れなくなります。インストールがすでに鍵を使って稼働している場合は、その鍵をそのまま使用してください。
+
+    リポジトリ内の機密値を復号するのはこの鍵です。`config.toml` へのアクセスを digna を実行するアカウントに限定し、バージョン管理や共有ドライブには置かず、リポジトリ本体より安全性の低い場所に保管されるバックアップからは除外してください。
 
 #### [logging] セクション
 

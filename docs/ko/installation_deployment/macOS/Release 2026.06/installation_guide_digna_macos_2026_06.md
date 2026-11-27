@@ -602,16 +602,18 @@ DIGNA_CLEANUP_TIME = "12:00"
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | 매개변수 | 값 | 메모 |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64로 인코딩된 키 | digna 리포지터리에 저장된 민감한 값을 암호화합니다 |
 
-!!! warning "config.toml 보호"
+!!! warning "고유 키 생성 및 config.toml 보호"
 
-    이 키는 고정된 값으로 모든 digna 설치에서 동일하며, 리포지터리의 민감한 값을 복호화하는 것이 바로 이 키입니다. `config.toml` 접근을 digna를 실행하는 계정으로 제한하고, 버전 관리와 공유 드라이브에서 제외하며, 리포지터리 자체보다 덜 안전하게 보관되는 백업에서는 반드시 빼십시오.
+    위에 표시된 값은 플레이스홀더이며 실제로 작동하는 키가 아닙니다. digna를 처음 시작하기 전에 `./digna crypt gen-key`를 실행하고 플레이스홀더를 출력된 키로 교체하십시오. 키는 한 번만 설정하십시오. 나중에 변경하면 리포지터리에 이미 저장된 모든 시크릿을 읽을 수 없게 됩니다. 설치 환경이 이미 키를 사용해 실행 중이라면 그 키를 그대로 유지하십시오.
+
+    리포지터리의 민감한 값을 복호화하는 것이 바로 이 키입니다. `config.toml` 접근을 digna를 실행하는 계정으로 제한하고, 버전 관리와 공유 드라이브에서 제외하며, 리포지터리 자체보다 덜 안전하게 보관되는 백업에서는 반드시 빼십시오.
 
 #### [logging] 섹션
 
@@ -1047,10 +1049,10 @@ cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    두 개의 `[base]` 키를 기존 `[base]` 섹션에 추가하고 `[encryption]`을 새 섹션으로 추가하십시오. 그런 다음 더 이상 사용되지 않는 두 설정 **`digna_APP_HOST`**와 **`digna_APP_PORT`**를 `[app]`에서 제거하십시오. 서버는 이제 주소와 포트를 `digna serve`에서 받습니다.
+    두 개의 `[base]` 키를 기존 `[base]` 섹션에 추가하고 `[encryption]`을 새 섹션으로 추가하되, 플레이스홀더를 `./digna crypt gen-key`로 생성한 키로 교체하십시오. 그런 다음 더 이상 사용되지 않는 두 설정 **`digna_APP_HOST`**와 **`digna_APP_PORT`**를 `[app]`에서 제거하십시오. 서버는 이제 주소와 포트를 `digna serve`에서 받습니다.
 
     각 설정의 역할은 다음을 참조하십시오: [백엔드 구성](#backend-configuration).
 

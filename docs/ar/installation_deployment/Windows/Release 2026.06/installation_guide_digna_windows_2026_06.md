@@ -405,16 +405,18 @@ DIGNA_CLEANUP_TIME = "12:00"
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | المعامل | القيمة | ملاحظات |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | مفتاح مُرمّز بصيغة Base64 | يشفّر القيم الحساسة المخزنة في مستودع digna |
 
-!!! warning "احمِ الملف config.toml"
+!!! warning "أنشئ مفتاحك الخاص واحمِ الملف config.toml"
 
-    هذا المفتاح قيمة ثابتة ومتطابقة في جميع تثبيتات digna، وهو ما يفك تشفير القيم الحساسة في مستودعك. اقصر الوصول إلى `config.toml` على الحساب الذي يشغّل digna، وأبقِ الملف خارج نظام إدارة الإصدارات والأقراص المشتركة، واستبعده من أي نسخة احتياطية تُحفظ بأمان أقل من المستودع نفسه.
+    القيمة المعروضة أعلاه عنصر نائب وليست مفتاحًا صالحًا للعمل. قبل تشغيل digna لأول مرة، شغّل `digna crypt gen-key` واستبدل العنصر النائب بالمفتاح الذي يطبعه الأمر. اضبط المفتاح مرة واحدة فقط: فتغييره لاحقًا يجعل كل الأسرار المخزّنة مسبقًا في المستودع غير قابلة للقراءة. وإذا كان تثبيتك يعمل بالفعل بمفتاح، فاحتفظ بذلك المفتاح.
+
+    هذا المفتاح هو ما يفك تشفير القيم الحساسة في مستودعك. اقصر الوصول إلى `config.toml` على الحساب الذي يشغّل digna، وأبقِ الملف خارج نظام إدارة الإصدارات والأقراص المشتركة، واستبعده من أي نسخة احتياطية تُحفظ بأمان أقل من المستودع نفسه.
 
 #### قسم [logging]
 
@@ -832,10 +834,10 @@ copy dashboard_old\dashboard_config.toml dashboard\dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    أضف مفتاحَي `[base]` إلى قسم `[base]` الحالي، وأضف `[encryption]` كقسم جديد. ثم احذف من `[app]` الإعدادَين اللذين لم يعودا مستخدمَين: **`digna_APP_HOST`** و**`digna_APP_PORT`** — إذ صار الخادم يأخذ عنوانه ومنفذه من `digna serve`.
+    أضف مفتاحَي `[base]` إلى قسم `[base]` الحالي، وأضف `[encryption]` كقسم جديد، مع استبدال العنصر النائب بمفتاح تولّده باستخدام `digna crypt gen-key`. ثم احذف من `[app]` الإعدادَين اللذين لم يعودا مستخدمَين: **`digna_APP_HOST`** و**`digna_APP_PORT`** — إذ صار الخادم يأخذ عنوانه ومنفذه من `digna serve`.
 
     ما تفعله كل إعداد موضّح في [تهيئة الواجهة الخلفية](#backend-configuration).
 
