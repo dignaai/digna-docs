@@ -685,16 +685,18 @@ Cette section contient la clé utilisée pour chiffrer les valeurs sensibles sto
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Clé encodée en Base64 | Chiffre les valeurs sensibles stockées dans le référentiel digna |
 
-!!! warning "Protéger config.toml"
+!!! warning "Générer votre propre clé et protéger config.toml"
 
-    Cette clé est une valeur fixe, identique dans toutes les installations digna, et c'est elle qui déchiffre les valeurs sensibles de votre référentiel. Limitez l'accès à `config.toml` au compte qui exécute digna, gardez le fichier hors du gestionnaire de versions et des lecteurs partagés, et excluez-le de toute sauvegarde conservée de manière moins sûre que le référentiel lui-même.
+    La valeur ci-dessus est un espace réservé, pas une clé fonctionnelle. Avant de démarrer digna pour la première fois, exécutez `./digna crypt gen-key` et remplacez l'espace réservé par la clé affichée. Ne définissez la clé qu'une seule fois : la modifier ultérieurement rend illisibles tous les secrets déjà stockés dans le référentiel. Si votre installation fonctionne déjà avec une clé, conservez cette clé.
+
+    C'est cette clé qui déchiffre les valeurs sensibles de votre référentiel. Limitez l'accès à `config.toml` au compte qui exécute digna, gardez le fichier hors du gestionnaire de versions et des lecteurs partagés, et excluez-le de toute sauvegarde conservée de manière moins sûre que le référentiel lui-même.
 
 #### Section [logging]
 
@@ -1191,10 +1193,10 @@ sudo cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Ajoutez les deux clés `[base]` à votre section `[base]` existante et ajoutez `[encryption]` comme nouvelle section. Supprimez ensuite de `[app]` les deux paramètres qui ne sont plus utilisés, **`digna_APP_HOST`** et **`digna_APP_PORT`** — le serveur tire désormais son adresse et son port de `digna serve`.
+    Ajoutez les deux clés `[base]` à votre section `[base]` existante et ajoutez `[encryption]` comme nouvelle section, en remplaçant l'espace réservé par une clé générée avec `./digna crypt gen-key`. Supprimez ensuite de `[app]` les deux paramètres qui ne sont plus utilisés, **`digna_APP_HOST`** et **`digna_APP_PORT`** — le serveur tire désormais son adresse et son port de `digna serve`.
 
     Le rôle de chaque paramètre est décrit dans [Configuration du backend](#backend-configuration).
 

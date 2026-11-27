@@ -615,19 +615,23 @@ Ta sekcja zawiera klucz służący do szyfrowania wrażliwych wartości przechow
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametr | Wartość | Uwagi |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Klucz zakodowany w Base64 | Szyfruje wrażliwe wartości przechowywane w repozytorium digna |
 
-!!! warning "Chroń plik config.toml"
+!!! warning "Wygeneruj własny klucz i chroń plik config.toml"
 
-    Ten klucz jest wartością stałą, identyczną we wszystkich instalacjach digna, i to on odszyfrowuje
-    wrażliwe wartości w Twoim repozytorium. Ogranicz dostęp do `config.toml` do konta, na którym działa
-    digna, trzymaj plik poza systemem kontroli wersji i dyskami współdzielonymi oraz wyłącz go z każdej kopii
-    zapasowej przechowywanej mniej bezpiecznie niż samo repozytorium.
+    Wartość pokazana powyżej jest tylko wartością zastępczą, a nie działającym kluczem. Przed pierwszym
+    uruchomieniem digna wykonaj `./digna crypt gen-key` i zastąp tę wartość kluczem wypisanym przez to
+    polecenie. Ustaw klucz tylko raz: jego późniejsza zmiana sprawi, że wszystkie sekrety zapisane już w
+    repozytorium staną się nieczytelne. Jeśli Twoja instalacja działa już z kluczem, zachowaj ten klucz.
+
+    To ten klucz odszyfrowuje wrażliwe wartości w Twoim repozytorium. Ogranicz dostęp do `config.toml` do
+    konta, na którym działa digna, trzymaj plik poza systemem kontroli wersji i dyskami współdzielonymi
+    oraz wyłącz go z każdej kopii zapasowej przechowywanej mniej bezpiecznie niż samo repozytorium.
 
 #### Sekcja [logging]
 

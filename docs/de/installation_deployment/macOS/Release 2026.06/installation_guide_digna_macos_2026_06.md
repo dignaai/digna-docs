@@ -602,16 +602,18 @@ Dieser Abschnitt enthält den Schlüssel, mit dem sensible Werte im Repository v
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Wert | Hinweise |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64-kodierter Schlüssel | Verschlüsselt sensible Werte, die im digna-Repository gespeichert sind |
 
-!!! warning "config.toml schützen"
+!!! warning "Eigenen Schlüssel erzeugen und config.toml schützen"
 
-    Dieser Schlüssel ist ein fester Wert, der in allen digna-Installationen identisch ist, und er entschlüsselt die sensiblen Werte in Ihrem Repository. Beschränken Sie den Zugriff auf `config.toml` auf das Konto, unter dem digna läuft, halten Sie die Datei aus der Versionsverwaltung und von freigegebenen Laufwerken fern und schließen Sie sie von jedem Backup aus, das weniger sicher aufbewahrt wird als das Repository selbst.
+    Der oben gezeigte Wert ist ein Platzhalter, kein funktionierender Schlüssel. Führen Sie vor dem ersten Start von digna `./digna crypt gen-key` aus und ersetzen Sie den Platzhalter durch den ausgegebenen Schlüssel. Legen Sie den Schlüssel nur einmal fest: Wird er später geändert, sind alle bereits im Repository gespeicherten geheimen Werte nicht mehr lesbar. Läuft Ihre Installation bereits mit einem Schlüssel, behalten Sie diesen bei.
+
+    Dieser Schlüssel entschlüsselt die sensiblen Werte in Ihrem Repository. Beschränken Sie den Zugriff auf `config.toml` auf das Konto, unter dem digna läuft, halten Sie die Datei aus der Versionsverwaltung und von freigegebenen Laufwerken fern und schließen Sie sie von jedem Backup aus, das weniger sicher aufbewahrt wird als das Repository selbst.
 
 #### [logging] Abschnitt
 
@@ -1075,10 +1077,10 @@ cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Fügen Sie die beiden `[base]`-Schlüssel in Ihren vorhandenen Abschnitt `[base]` ein und ergänzen Sie `[encryption]` als neuen Abschnitt. Entfernen Sie anschließend die beiden nicht mehr verwendeten Einstellungen **`digna_APP_HOST`** und **`digna_APP_PORT`** aus `[app]` — Adresse und Port bezieht der Server jetzt von `digna serve`.
+    Fügen Sie die beiden `[base]`-Schlüssel in Ihren vorhandenen Abschnitt `[base]` ein und ergänzen Sie `[encryption]` als neuen Abschnitt, wobei Sie den Platzhalter durch einen mit `./digna crypt gen-key` erzeugten Schlüssel ersetzen. Entfernen Sie anschließend die beiden nicht mehr verwendeten Einstellungen **`digna_APP_HOST`** und **`digna_APP_PORT`** aus `[app]` — Adresse und Port bezieht der Server jetzt von `digna serve`.
 
     Was die einzelnen Einstellungen bewirken, steht unter [Backend-Konfiguration](#backend-configuration).
 
