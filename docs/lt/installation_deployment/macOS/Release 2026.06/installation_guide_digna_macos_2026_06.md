@@ -602,16 +602,18 @@ DIGNA_CLEANUP_TIME = "12:00"
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametras | Reikšmė | Pastabos |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64 koduotas raktas | Šifruoja jautrias reikšmes, saugomas digna saugykloje |
 
-!!! warning "Apsaugokite config.toml"
+!!! warning "Sugeneruokite savo raktą ir apsaugokite config.toml"
 
-    Šis raktas yra fiksuota reikšmė, vienoda visose digna diegimuose, ir būtent jis iššifruoja jautrias jūsų saugyklos reikšmes. Apribokite `config.toml` prieigą iki paskyros, kuria veikia digna, laikykite failą už versijų kontrolės ir bendrų diskų ribų ir neįtraukite jo į jokias atsargines kopijas, laikomas mažiau saugiai nei pati saugykla.
+    Aukščiau parodyta reikšmė yra vietos laikiklis, o ne veikiantis raktas. Prieš pirmą kartą paleisdami digna, įvykdykite komandą `./digna crypt gen-key` ir pakeiskite vietos laikiklį jos išvestu raktu. Raktą nustatykite vieną kartą: vėliau jį pakeitus, visi saugykloje jau saugomi slapti duomenys taps nebeperskaitomi. Jei jūsų diegimas jau veikia su raktu, palikite tą raktą.
+
+    Būtent šis raktas iššifruoja jautrias jūsų saugyklos reikšmes. Apribokite `config.toml` prieigą iki paskyros, kuria veikia digna, laikykite failą už versijų kontrolės ir bendrų diskų ribų ir neįtraukite jo į jokias atsargines kopijas, laikomas mažiau saugiai nei pati saugykla.
 
 #### [logging] skyrius
 
@@ -1049,10 +1051,10 @@ cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Du `[base]` raktus įrašykite į esamą `[base]` skyrių, o `[encryption]` pridėkite kaip naują skyrių. Tada iš `[app]` pašalinkite dvi nuostatas, kurios nebenaudojamos, **`digna_APP_HOST`** ir **`digna_APP_PORT`** — adresą ir prievadą serveris dabar gauna iš `digna serve`.
+    Du `[base]` raktus įrašykite į esamą `[base]` skyrių, o `[encryption]` pridėkite kaip naują skyrių, vietos laikiklį pakeisdami raktu, sugeneruotu komanda `./digna crypt gen-key`. Tada iš `[app]` pašalinkite dvi nuostatas, kurios nebenaudojamos, **`digna_APP_HOST`** ir **`digna_APP_PORT`** — adresą ir prievadą serveris dabar gauna iš `digna serve`.
 
     Ką daro kiekviena nuostata, aprašyta skyriuje [Užkulisinės dalies konfigūracija](#backend-configuration).
 

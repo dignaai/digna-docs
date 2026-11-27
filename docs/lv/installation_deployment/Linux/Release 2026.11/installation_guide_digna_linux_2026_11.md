@@ -697,16 +697,18 @@ DIGNA_SOURCE_LOGIN_TIMEOUT_SEC = 30
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametrs | Vērtība | Piezīmes |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64 kodēta atslēga | Šifrē sensitīvās vērtības, kas glabājas digna repozitorijā |
 
-!!! warning "Aizsargājiet config.toml"
+!!! warning "Ģenerējiet savu atslēgu un aizsargājiet config.toml"
 
-    Šī atslēga ir fiksēta vērtība, kas ir vienāda visās digna instalācijās, un tieši tā atkodē jūsu repozitorija sensitīvās vērtības. Ierobežojiet piekļuvi `config.toml` līdz kontam, ar kuru darbojas digna, glabājiet failu ārpus versiju kontroles un koplietojamiem diskiem un izslēdziet to no jebkuras dublējuma kopijas, kas tiek glabāta mazāk droši nekā pats repozitorijs.
+    Iepriekš parādītā vērtība ir aizstājējvārds, nevis derīga atslēga. Pirms pirmo reizi palaižat digna, izpildiet `./digna crypt gen-key` un nomainiet aizstājējvārdu ar atslēgu, ko komanda izvada. Iestatiet atslēgu vienreiz: ja to vēlāk mainīsiet, visi repozitorijā jau saglabātie slepenie dati kļūs nenolasāmi. Ja jūsu instalācija jau darbojas ar atslēgu, saglabājiet šo atslēgu.
+
+    Tieši šī atslēga atkodē jūsu repozitorija sensitīvās vērtības. Ierobežojiet piekļuvi `config.toml` līdz kontam, ar kuru darbojas digna, glabājiet failu ārpus versiju kontroles un koplietojamiem diskiem un izslēdziet to no jebkuras dublējuma kopijas, kas tiek glabāta mazāk droši nekā pats repozitorijs.
 
 #### [logging] sadaļa
 

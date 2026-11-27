@@ -701,16 +701,18 @@ See sektsioon sisaldab võtit, millega krüpteeritakse hoidlas talletatud tundli
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameeter | Väärtus | Märkused |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64-kodeeritud võti | Krüpteerib digna hoidlas talletatud tundlikud väärtused |
 
-!!! warning "Kaitske faili config.toml"
+!!! warning "Genereerige oma võti ja kaitske faili config.toml"
 
-    See võti on fikseeritud väärtus, mis on kõigis digna paigaldustes ühesugune, ja just see dekrüpteerib teie hoidla tundlikud väärtused. Piirake `config.toml` juurdepääs kontoga, mille all digna töötab, hoidke fail versioonihaldusest ja jagatud ketastest eemal ning jätke see välja igast varukoopiast, mida hoitakse vähem turvaliselt kui hoidlat ennast.
+    Ülal näidatud väärtus on kohatäide, mitte toimiv võti. Enne digna esmakordset käivitamist täitke käsk `./digna crypt gen-key` ja asendage kohatäide võtmega, mille see väljastab. Määrake võti üks kord: selle hilisem muutmine muudab kõik hoidlas juba talletatud saladused loetamatuks. Kui teie paigaldus juba töötab mõne võtmega, jätke see võti alles.
+
+    Just see võti dekrüpteerib teie hoidla tundlikud väärtused. Piirake `config.toml` juurdepääs kontoga, mille all digna töötab, hoidke fail versioonihaldusest ja jagatud ketastest eemal ning jätke see välja igast varukoopiast, mida hoitakse vähem turvaliselt kui hoidlat ennast.
 
 #### [logging] sektsioon
 

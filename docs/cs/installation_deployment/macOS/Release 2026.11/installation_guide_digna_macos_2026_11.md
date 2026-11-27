@@ -615,16 +615,18 @@ Tato sekce obsahuje klíč, kterým se šifrují citlivé hodnoty uložené v re
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametr | Hodnota | Poznámky |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Klíč kódovaný v Base64 | Šifruje citlivé hodnoty uložené v repozitáři digna |
 
-!!! warning "Chraňte soubor config.toml"
+!!! warning "Vygenerujte si vlastní klíč a chraňte soubor config.toml"
 
-    Tento klíč je pevná hodnota, shodná ve všech instalacích digna, a právě on dešifruje citlivé hodnoty ve vašem repozitáři. Omezte přístup k `config.toml` na účet, pod kterým digna běží, držte soubor mimo správu verzí a sdílené disky a vynechte jej z každé zálohy uchovávané méně bezpečně než samotný repozitář.
+    Výše uvedená hodnota je pouze zástupná, nejde o funkční klíč. Před prvním spuštěním digna proveďte příkaz `./digna crypt gen-key` a nahraďte zástupnou hodnotu klíčem, který vypíše. Klíč nastavte jen jednou: jeho pozdější změna způsobí, že všechny tajné údaje již uložené v repozitáři přestanou být čitelné. Pokud vaše instalace již běží s nějakým klíčem, ponechte tento klíč.
+
+    Právě tento klíč dešifruje citlivé hodnoty ve vašem repozitáři. Omezte přístup k `config.toml` na účet, pod kterým digna běží, držte soubor mimo správu verzí a sdílené disky a vynechte jej z každé zálohy uchovávané méně bezpečně než samotný repozitář.
 
 #### Sekce [logging]
 
