@@ -405,16 +405,18 @@ Tämä osio sisältää avaimen, jolla arkiston arkaluontoiset arvot salataan. S
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametri | Arvo | Huomio |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64-koodattu avain | Salaa digna-arkistoon tallennetut arkaluontoiset arvot |
 
-!!! warning "Suojaa config.toml"
+!!! warning "Luo oma avaimesi ja suojaa config.toml"
 
-    Tämä avain on kiinteä arvo, joka on sama kaikissa digna-asennuksissa, ja juuri se purkaa arkistosi arkaluontoisten arvojen salauksen. Rajaa `config.toml` sille tilille, jolla digna toimii, pidä tiedosto poissa versionhallinnasta ja jaetuilta levyiltä, ja jätä se pois jokaisesta varmuuskopiosta, jota säilytetään vähemmän turvallisesti kuin itse arkistoa.
+    Yllä näkyvä arvo on paikkamerkki, ei toimiva avain. Ennen kuin käynnistät dignan ensimmäistä kertaa, suorita `digna crypt gen-key` ja korvaa paikkamerkki komennon tulostamalla avaimella. Aseta avain vain kerran: jos vaihdat sen myöhemmin, mitään arkistoon jo tallennettua salaisuutta ei voi enää lukea. Jos asennuksesi toimii jo jollakin avaimella, pidä se avain.
+
+    Juuri avain purkaa arkistosi arkaluontoisten arvojen salauksen. Rajaa `config.toml` sille tilille, jolla digna toimii, pidä tiedosto poissa versionhallinnasta ja jaetuilta levyiltä, ja jätä se pois jokaisesta varmuuskopiosta, jota säilytetään vähemmän turvallisesti kuin itse arkistoa.
 
 #### [logging] -osio
 
@@ -830,10 +832,10 @@ copy dashboard_old\dashboard_config.toml dashboard\dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Lisää kaksi `[base]`-avainta olemassa olevaan `[base]`-osioosi ja lisää `[encryption]` uutena osiona. Poista sen jälkeen kaksi asetusta, joita ei enää käytetä, **`digna_APP_HOST`** ja **`digna_APP_PORT`**, osiosta `[app]` — palvelin saa osoitteensa ja porttinsa nyt komennolta `digna serve`.
+    Lisää kaksi `[base]`-avainta olemassa olevaan `[base]`-osioosi ja lisää `[encryption]` uutena osiona, jossa korvaat paikkamerkin komennolla `digna crypt gen-key` luodulla avaimella. Poista sen jälkeen kaksi asetusta, joita ei enää käytetä, **`digna_APP_HOST`** ja **`digna_APP_PORT`**, osiosta `[app]` — palvelin saa osoitteensa ja porttinsa nyt komennolta `digna serve`.
 
     Kunkin asetuksen merkitys on kuvattu kohdassa [Taustajärjestelmän konfigurointi](#backend-configuration).
 

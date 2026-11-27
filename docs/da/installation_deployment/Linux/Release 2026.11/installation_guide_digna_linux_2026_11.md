@@ -701,16 +701,18 @@ Denne sektion indeholder nøglen, der bruges til at kryptere følsomme værdier 
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Værdi | Noter |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64-kodet nøgle | Krypterer følsomme værdier, der er gemt i digna-repositoryet |
 
-!!! warning "Beskyt config.toml"
+!!! warning "Generer din egen nøgle, og beskyt config.toml"
 
-    Denne nøgle er en fast værdi, der er identisk i alle digna-installationer, og det er den, der dekrypterer de følsomme værdier i dit repository. Begræns `config.toml` til den konto, der kører digna, hold filen uden for versionsstyring og delte drev, og udelad den fra enhver sikkerhedskopi, der opbevares mindre sikkert end selve repositoryet.
+    Værdien ovenfor er en pladsholder, ikke en fungerende nøgle. Før du starter digna første gang, skal du køre `./digna crypt gen-key` og erstatte pladsholderen med den nøgle, som kommandoen udskriver. Angiv nøglen én gang: Hvis du ændrer den senere, bliver alle hemmeligheder, der allerede er gemt i repositoryet, ulæselige. Hvis din installation allerede kører med en nøgle, skal du beholde den nøgle.
+
+    Det er nøglen, der dekrypterer de følsomme værdier i dit repository. Begræns `config.toml` til den konto, der kører digna, hold filen uden for versionsstyring og delte drev, og udelad den fra enhver sikkerhedskopi, der opbevares mindre sikkert end selve repositoryet.
 
 #### [logging] Sektion
 
