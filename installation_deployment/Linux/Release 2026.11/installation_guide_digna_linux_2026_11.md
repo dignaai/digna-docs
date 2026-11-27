@@ -694,19 +694,23 @@ This section holds the key used to encrypt sensitive values stored in the reposi
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Value | Notes |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64-encoded key | Encrypts sensitive values stored in the digna repository |
 
-!!! warning "Protect config.toml"
+!!! warning "Generate your own key and protect config.toml"
 
-    This key is a fixed value, identical across all digna installations, and it is what decrypts
-    the sensitive values in your repository. Restrict `config.toml` to the account that runs
-    digna, keep it out of source control and off shared drives, and exclude it from any backup
-    that is stored less securely than the repository itself.
+    The value shown above is a placeholder, not a working key. Before you start digna for the
+    first time, run `./digna crypt gen-key` and replace the placeholder with the key it prints. Set
+    the key once: changing it later makes every secret already stored in the repository
+    unreadable. If your installation already runs with a key, keep that key.
+
+    The key is what decrypts the sensitive values in your repository. Restrict `config.toml` to
+    the account that runs digna, keep it out of source control and off shared drives, and exclude
+    it from any backup that is stored less securely than the repository itself.
 
 #### [logging] Section
 

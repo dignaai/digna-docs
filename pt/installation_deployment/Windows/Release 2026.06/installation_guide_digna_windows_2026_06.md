@@ -398,16 +398,18 @@ Esta seção contém a chave usada para criptografar os valores sensíveis armaz
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Value | Notes |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Chave codificada em Base64 | Criptografa os valores sensíveis armazenados no repositório digna |
 
-!!! warning "Proteja o config.toml"
+!!! warning "Gere sua própria chave e proteja o config.toml"
 
-    Esta chave é um valor fixo, idêntico em todas as instalações do digna, e é ela que descriptografa os valores sensíveis do seu repositório. Restrinja o `config.toml` à conta que executa o digna, mantenha o arquivo fora do controle de versão e de unidades compartilhadas e exclua-o de qualquer backup guardado com menos segurança que o próprio repositório.
+    O valor mostrado acima é um placeholder, não uma chave válida. Antes de iniciar o digna pela primeira vez, execute `digna crypt gen-key` e substitua o placeholder pela chave que ele exibir. Defina a chave uma única vez: alterá-la depois torna ilegíveis todos os segredos já armazenados no repositório. Se a sua instalação já funciona com uma chave, mantenha essa chave.
+
+    A chave é o que descriptografa os valores sensíveis do seu repositório. Restrinja o `config.toml` à conta que executa o digna, mantenha o arquivo fora do controle de versão e de unidades compartilhadas e exclua-o de qualquer backup guardado com menos segurança que o próprio repositório.
 
 #### Seção [logging]
 
@@ -827,10 +829,10 @@ copy dashboard_old\dashboard_config.toml dashboard\dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Acrescente as duas chaves `[base]` à sua seção `[base]` existente e adicione `[encryption]` como uma nova seção. Em seguida, remova as duas configurações que não são mais usadas, **`digna_APP_HOST`** e **`digna_APP_PORT`**, de `[app]` — o servidor agora obtém o endereço e a porta de `digna serve`.
+    Acrescente as duas chaves `[base]` à sua seção `[base]` existente e adicione `[encryption]` como uma nova seção, substituindo o placeholder por uma chave gerada com `digna crypt gen-key`. Em seguida, remova as duas configurações que não são mais usadas, **`digna_APP_HOST`** e **`digna_APP_PORT`**, de `[app]` — o servidor agora obtém o endereço e a porta de `digna serve`.
 
     O que cada configuração faz está descrito em [Configuração do Backend](#backend-configuration).
 

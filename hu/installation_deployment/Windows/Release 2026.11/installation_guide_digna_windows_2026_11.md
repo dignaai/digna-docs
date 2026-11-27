@@ -412,16 +412,18 @@ Ez a szekció tartalmazza azt a kulcsot, amellyel a tárolóban őrzött érzék
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Paraméter | Érték | Megjegyzés |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64 kódolású kulcs | Titkosítja a digna tárolóban őrzött érzékeny értékeket |
 
-!!! warning "Védje a config.toml fájlt"
+!!! warning "Generáljon saját kulcsot, és védje a config.toml fájlt"
 
-    Ez a kulcs rögzített érték, amely minden digna telepítésben azonos, és éppen ez fejti vissza a tárolóban lévő érzékeny értékeket. Korlátozza a `config.toml` hozzáférését arra a fiókra, amely alatt a digna fut, tartsa a fájlt verziókövetésen és megosztott meghajtókon kívül, és hagyja ki minden olyan mentésből, amelyet a tárolónál kevésbé biztonságosan őriznek.
+    A fent látható érték helykitöltő, nem működő kulcs. Mielőtt először elindítja a digna-t, futtassa a `digna crypt gen-key` parancsot, és cserélje ki a helykitöltőt a parancs által kiírt kulcsra. A kulcsot egyszer állítsa be: ha később megváltoztatja, a tárolóban már elmentett összes titkos érték olvashatatlanná válik. Ha a telepítése már egy kulccsal fut, tartsa meg azt a kulcsot.
+
+    A kulcs fejti vissza a tárolóban lévő érzékeny értékeket. Korlátozza a `config.toml` hozzáférését arra a fiókra, amely alatt a digna fut, tartsa a fájlt verziókövetésen és megosztott meghajtókon kívül, és hagyja ki minden olyan mentésből, amelyet a tárolónál kevésbé biztonságosan őriznek.
 
 #### [logging] szekció
 

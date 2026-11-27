@@ -595,19 +595,25 @@ Deze sectie bevat de sleutel waarmee gevoelige waarden in de repository worden v
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Waarde | Opmerkingen |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64-gecodeerde sleutel | Versleutelt gevoelige waarden die in de digna-repository zijn opgeslagen |
 
-!!! warning "Bescherm config.toml"
+!!! warning "Genereer uw eigen sleutel en bescherm config.toml"
 
-    Deze sleutel is een vaste waarde, identiek in alle digna-installaties, en het is de sleutel die
-    de gevoelige waarden in uw repository ontsleutelt. Beperk `config.toml` tot het account waaronder
-    digna draait, houd het bestand buiten versiebeheer en gedeelde schijven, en sluit het uit van elke
-    back-up die minder veilig wordt bewaard dan de repository zelf.
+    De hierboven getoonde waarde is een placeholder, geen werkende sleutel. Voer vóór de eerste
+    start van digna `./digna crypt gen-key` uit en vervang de placeholder door de sleutel die
+    het commando weergeeft. Stel de sleutel één keer in: als u hem later wijzigt, worden alle
+    geheimen die al in de repository zijn opgeslagen onleesbaar. Draait uw installatie al met
+    een sleutel, behoud die sleutel dan.
+
+    Het is deze sleutel die de gevoelige waarden in uw repository ontsleutelt. Beperk
+    `config.toml` tot het account waaronder digna draait, houd het bestand buiten versiebeheer
+    en gedeelde schijven, en sluit het uit van elke back-up die minder veilig wordt bewaard dan
+    de repository zelf.
 
 #### [logging] Sectie
 
@@ -1043,10 +1049,10 @@ cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Voeg de twee `[base]`-sleutels toe aan uw bestaande `[base]`-sectie en voeg `[encryption]` toe als nieuwe sectie. Verwijder daarna de twee instellingen die niet meer worden gebruikt, **`digna_APP_HOST`** en **`digna_APP_PORT`**, uit `[app]` — de server haalt zijn adres en poort nu uit `digna serve`.
+    Voeg de twee `[base]`-sleutels toe aan uw bestaande `[base]`-sectie en voeg `[encryption]` toe als nieuwe sectie, waarbij u de placeholder vervangt door een sleutel die met `./digna crypt gen-key` is gegenereerd. Verwijder daarna de twee instellingen die niet meer worden gebruikt, **`digna_APP_HOST`** en **`digna_APP_PORT`**, uit `[app]` — de server haalt zijn adres en poort nu uit `digna serve`.
 
     Wat elke instelling doet, staat in [Backendconfiguratie](#backend-configuration).
 

@@ -681,16 +681,18 @@ Bu bölüm, depoda saklanan hassas değerleri şifrelemek için kullanılan anah
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametre | Değer | Notlar |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64 kodlu anahtar | digna deposunda saklanan hassas değerleri şifreler |
 
-!!! warning "config.toml dosyasını koruyun"
+!!! warning "Kendi anahtarınızı oluşturun ve config.toml dosyasını koruyun"
 
-    Bu anahtar sabit bir değerdir, tüm digna kurulumlarında aynıdır ve deponuzdaki hassas değerlerin şifresini çözen şey odur. `config.toml` erişimini digna'nın çalıştığı hesapla sınırlayın, dosyayı sürüm denetiminin ve paylaşılan sürücülerin dışında tutun ve deponun kendisinden daha az güvenli saklanan her yedeğin dışında bırakın.
+    Yukarıda gösterilen değer bir yer tutucudur, çalışan bir anahtar değildir. digna'yı ilk kez başlatmadan önce `./digna crypt gen-key` komutunu çalıştırın ve yer tutucuyu komutun yazdırdığı anahtarla değiştirin. Anahtarı yalnızca bir kez ayarlayın: daha sonra değiştirmek, depoda zaten saklanan tüm gizli değerleri okunamaz hale getirir. Kurulumunuz zaten bir anahtarla çalışıyorsa o anahtarı koruyun.
+
+    Deponuzdaki hassas değerlerin şifresini çözen şey bu anahtardır. `config.toml` erişimini digna'nın çalıştığı hesapla sınırlayın, dosyayı sürüm denetiminin ve paylaşılan sürücülerin dışında tutun ve deponun kendisinden daha az güvenli saklanan her yedeğin dışında bırakın.
 
 #### [logging] Bölümü
 
@@ -1188,10 +1190,10 @@ sudo cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    İki `[base]` anahtarını mevcut `[base]` bölümünüze ekleyin ve `[encryption]` bölümünü yeni bir bölüm olarak ekleyin. Ardından artık kullanılmayan iki ayarı, **`digna_APP_HOST`** ve **`digna_APP_PORT`** ayarlarını, `[app]` bölümünden kaldırın — sunucu adresini ve bağlantı noktasını artık `digna serve` komutundan alır.
+    İki `[base]` anahtarını mevcut `[base]` bölümünüze ekleyin ve yer tutucuyu `./digna crypt gen-key` komutuyla oluşturulan bir anahtarla değiştirerek `[encryption]` bölümünü yeni bir bölüm olarak ekleyin. Ardından artık kullanılmayan iki ayarı, **`digna_APP_HOST`** ve **`digna_APP_PORT`** ayarlarını, `[app]` bölümünden kaldırın — sunucu adresini ve bağlantı noktasını artık `digna serve` komutundan alır.
 
     Her ayarın ne yaptığı şurada açıklanmıştır: [Backend Yapılandırması](#backend-configuration).
 

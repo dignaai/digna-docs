@@ -595,16 +595,18 @@ Denne seksjonen inneholder nøkkelen som brukes til å kryptere sensitive verdie
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Verdi | Notater |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64-kodet nøkkel | Krypterer sensitive verdier som er lagret i digna-repositoryet |
 
-!!! warning "Beskytt config.toml"
+!!! warning "Generer din egen nøkkel og beskytt config.toml"
 
-    Denne nøkkelen er en fast verdi som er identisk i alle digna-installasjoner, og det er den som dekrypterer de sensitive verdiene i repositoryet ditt. Begrens `config.toml` til kontoen som kjører digna, hold filen utenfor versjonskontroll og delte disker, og utelat den fra enhver sikkerhetskopi som oppbevares mindre sikkert enn selve repositoryet.
+    Verdien ovenfor er en plassholder, ikke en fungerende nøkkel. Før du starter digna for første gang, kjører du `./digna crypt gen-key` og erstatter plassholderen med nøkkelen som kommandoen skriver ut. Angi nøkkelen én gang: Hvis du endrer den senere, blir alle hemmeligheter som allerede er lagret i repositoryet, uleselige. Hvis installasjonen din allerede kjører med en nøkkel, beholder du den nøkkelen.
+
+    Det er nøkkelen som dekrypterer de sensitive verdiene i repositoryet ditt. Begrens `config.toml` til kontoen som kjører digna, hold filen utenfor versjonskontroll og delte disker, og utelat den fra enhver sikkerhetskopi som oppbevares mindre sikkert enn selve repositoryet.
 
 #### [logging] Seksjonen
 
@@ -1042,10 +1044,10 @@ cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Legg de to `[base]`-nøklene til i din eksisterende `[base]`-seksjon, og legg til `[encryption]` som ny seksjon. Fjern deretter de to innstillingene som ikke lenger brukes, **`digna_APP_HOST`** og **`digna_APP_PORT`**, fra `[app]` — serveren henter nå adresse og port fra `digna serve`.
+    Legg de to `[base]`-nøklene til i din eksisterende `[base]`-seksjon, og legg til `[encryption]` som ny seksjon, der du erstatter plassholderen med en nøkkel generert med `./digna crypt gen-key`. Fjern deretter de to innstillingene som ikke lenger brukes, **`digna_APP_HOST`** og **`digna_APP_PORT`**, fra `[app]` — serveren henter nå adresse og port fra `digna serve`.
 
     Hva hver innstilling gjør, er beskrevet i [Backend-konfigurasjon](#backend-configuration).
 

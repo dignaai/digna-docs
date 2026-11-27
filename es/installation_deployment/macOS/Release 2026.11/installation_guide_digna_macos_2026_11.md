@@ -608,16 +608,18 @@ Esta sección contiene la clave utilizada para cifrar los valores sensibles alma
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parámetro | Valor | Notas |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Clave codificada en Base64 | Cifra los valores sensibles almacenados en el repositorio de digna |
 
-!!! warning "Proteja config.toml"
+!!! warning "Genere su propia clave y proteja config.toml"
 
-    Esta clave es un valor fijo, idéntico en todas las instalaciones de digna, y es la que descifra los valores sensibles de su repositorio. Restrinja `config.toml` a la cuenta que ejecuta digna, manténgalo fuera del control de versiones y de las unidades compartidas, y exclúyalo de cualquier copia de seguridad que se guarde con menos seguridad que el propio repositorio.
+    El valor mostrado arriba es un marcador de posición, no una clave válida. Antes de iniciar digna por primera vez, ejecute `./digna crypt gen-key` y reemplace el marcador de posición por la clave que muestra el comando. Establezca la clave una sola vez: cambiarla más adelante hace ilegibles todos los secretos ya almacenados en el repositorio. Si su instalación ya funciona con una clave, conserve esa clave.
+
+    Esta clave es la que descifra los valores sensibles de su repositorio. Restrinja `config.toml` a la cuenta que ejecuta digna, manténgalo fuera del control de versiones y de las unidades compartidas, y exclúyalo de cualquier copia de seguridad que se guarde con menos seguridad que el propio repositorio.
 
 #### Sección [logging]
 

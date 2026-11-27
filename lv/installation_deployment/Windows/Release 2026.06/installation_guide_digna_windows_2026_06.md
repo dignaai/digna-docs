@@ -398,16 +398,18 @@ DIGNA_CLEANUP_TIME = "12:00"
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametrs | Vērtība | Piezīmes |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64 kodēta atslēga | Šifrē sensitīvās vērtības, kas glabājas digna repozitorijā |
 
-!!! warning "Aizsargājiet config.toml"
+!!! warning "Ģenerējiet savu atslēgu un aizsargājiet config.toml"
 
-    Šī atslēga ir fiksēta vērtība, kas ir vienāda visās digna instalācijās, un tieši tā atkodē jūsu repozitorija sensitīvās vērtības. Ierobežojiet piekļuvi `config.toml` līdz kontam, ar kuru darbojas digna, glabājiet failu ārpus versiju kontroles un koplietojamiem diskiem un izslēdziet to no jebkuras dublējuma kopijas, kas tiek glabāta mazāk droši nekā pats repozitorijs.
+    Iepriekš parādītā vērtība ir aizstājējvārds, nevis derīga atslēga. Pirms pirmo reizi palaižat digna, izpildiet `digna crypt gen-key` un nomainiet aizstājējvārdu ar atslēgu, ko komanda izvada. Iestatiet atslēgu vienreiz: ja to vēlāk mainīsiet, visi repozitorijā jau saglabātie slepenie dati kļūs nenolasāmi. Ja jūsu instalācija jau darbojas ar atslēgu, saglabājiet šo atslēgu.
+
+    Tieši šī atslēga atkodē jūsu repozitorija sensitīvās vērtības. Ierobežojiet piekļuvi `config.toml` līdz kontam, ar kuru darbojas digna, glabājiet failu ārpus versiju kontroles un koplietojamiem diskiem un izslēdziet to no jebkuras dublējuma kopijas, kas tiek glabāta mazāk droši nekā pats repozitorijs.
 
 #### [logging] sadaļa
 
@@ -822,10 +824,10 @@ copy dashboard_old\dashboard_config.toml dashboard\dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Pievienojiet divas `[base]` atslēgas savai esošajai `[base]` sadaļai un pievienojiet `[encryption]` kā jaunu sadaļu. Pēc tam noņemiet no `[app]` divus iestatījumus, kas vairs netiek izmantoti, **`digna_APP_HOST`** un **`digna_APP_PORT`** — adresi un portu serveris tagad iegūst no `digna serve`.
+    Pievienojiet divas `[base]` atslēgas savai esošajai `[base]` sadaļai un pievienojiet `[encryption]` kā jaunu sadaļu, nomainot aizstājējvārdu ar atslēgu, kas ģenerēta ar `digna crypt gen-key`. Pēc tam noņemiet no `[app]` divus iestatījumus, kas vairs netiek izmantoti, **`digna_APP_HOST`** un **`digna_APP_PORT`** — adresi un portu serveris tagad iegūst no `digna serve`.
 
     Ko dara katrs iestatījums, apraksīts sadaļā [Aizmugures konfigurācija](#backend-configuration).
 
