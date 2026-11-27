@@ -419,16 +419,18 @@ Bu bölüm, depoda saklanan hassas değerleri şifrelemek için kullanılan anah
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Value | Notes |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Base64 kodlu anahtar | digna deposunda saklanan hassas değerleri şifreler |
 
-!!! warning "config.toml dosyasını koruyun"
+!!! warning "Kendi anahtarınızı oluşturun ve config.toml dosyasını koruyun"
 
-    Bu anahtar sabit bir değerdir, tüm digna kurulumlarında aynıdır ve deponuzdaki hassas değerlerin şifresini çözen şey odur. `config.toml` erişimini digna'nın çalıştığı hesapla sınırlayın, dosyayı sürüm denetiminin ve paylaşılan sürücülerin dışında tutun ve deponun kendisinden daha az güvenli saklanan her yedeğin dışında bırakın.
+    Yukarıda gösterilen değer bir yer tutucudur, çalışan bir anahtar değildir. digna'yı ilk kez başlatmadan önce `digna crypt gen-key` komutunu çalıştırın ve yer tutucuyu komutun yazdırdığı anahtarla değiştirin. Anahtarı yalnızca bir kez ayarlayın: daha sonra değiştirmek, depoda zaten saklanan tüm gizli değerleri okunamaz hale getirir. Kurulumunuz zaten bir anahtarla çalışıyorsa o anahtarı koruyun.
+
+    Deponuzdaki hassas değerlerin şifresini çözen şey bu anahtardır. `config.toml` erişimini digna'nın çalıştığı hesapla sınırlayın, dosyayı sürüm denetiminin ve paylaşılan sürücülerin dışında tutun ve deponun kendisinden daha az güvenli saklanan her yedeğin dışında bırakın.
 
 #### [logging] Bölümü
 

@@ -697,19 +697,25 @@ Ta sekcija vsebuje ključ, s katerim se šifrirajo občutljive vrednosti, shranj
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Vrednost | Opombe |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Ključ, kodiran v Base64 | Šifrira občutljive vrednosti, shranjene v repozitoriju digna |
 
-!!! warning "Zaščitite config.toml"
+!!! warning "Ustvarite lasten ključ in zaščitite config.toml"
 
-    Ta ključ je fiksna vrednost, enaka v vseh namestitvah digna, in prav on dešifrira
-    občutljive vrednosti v vašem repozitoriju. Dostop do `config.toml` omejite na račun, pod katerim teče
-    digna, datoteko hranite zunaj sistema za nadzor različic in deljenih diskov ter jo izključite iz vsake varnostne kopije,
-    ki je shranjena manj varno kot repozitorij sam.
+    Zgoraj prikazana vrednost je nadomestna vrednost, ne delujoč ključ. Preden digna prvič
+    zaženete, izvedite `./digna crypt gen-key` in nadomestno vrednost zamenjajte s ključem, ki
+    ga ukaz izpiše. Ključ nastavite samo enkrat: če ga pozneje spremenite, postanejo vse
+    skrivnosti, ki so že shranjene v repozitoriju, neberljive. Če vaša namestitev že teče s
+    ključem, ta ključ obdržite.
+
+    Prav ključ dešifrira občutljive vrednosti v vašem repozitoriju. Dostop do `config.toml`
+    omejite na račun, pod katerim teče digna, datoteko hranite zunaj sistema za nadzor različic
+    in deljenih diskov ter jo izključite iz vsake varnostne kopije, ki je shranjena manj varno
+    kot repozitorij sam.
 
 #### Sekcija [logging]
 

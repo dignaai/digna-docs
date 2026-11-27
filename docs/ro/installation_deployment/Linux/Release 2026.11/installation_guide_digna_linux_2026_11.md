@@ -702,19 +702,25 @@ Această secțiune conține cheia folosită pentru a cripta valorile sensibile s
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parametru | Valoare | Observații |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Cheie codificată Base64 | Criptează valorile sensibile stocate în repository-ul digna |
 
-!!! warning "Protejați config.toml"
+!!! warning "Generați-vă propria cheie și protejați config.toml"
 
-    Această cheie este o valoare fixă, identică în toate instalările digna, și tocmai ea decriptează
-    valorile sensibile din repository-ul dumneavoastră. Restricționați `config.toml` la contul care
-    rulează digna, țineți fișierul în afara controlului versiunilor și a unităților partajate și
-    excludeți-l din orice copie de siguranță păstrată mai puțin sigur decât repository-ul însuși.
+    Valoarea afișată mai sus este un substituent, nu o cheie funcțională. Înainte de a porni
+    digna pentru prima dată, rulați `./digna crypt gen-key` și înlocuiți substituentul cu cheia
+    afișată de comandă. Setați cheia o singură dată: schimbarea ei ulterioară face ilizibile
+    toate secretele deja stocate în repository. Dacă instalarea dumneavoastră rulează deja cu o
+    cheie, păstrați acea cheie.
+
+    Cheia este cea care decriptează valorile sensibile din repository-ul dumneavoastră.
+    Restricționați `config.toml` la contul care rulează digna, țineți fișierul în afara
+    controlului versiunilor și a unităților partajate și excludeți-l din orice copie de
+    siguranță păstrată mai puțin sigur decât repository-ul însuși.
 
 #### Secțiunea [logging]
 

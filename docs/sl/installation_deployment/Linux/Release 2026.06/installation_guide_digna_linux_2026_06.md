@@ -688,19 +688,25 @@ Ta sekcija vsebuje ključ, s katerim se šifrirajo občutljive vrednosti, shranj
 
 ```toml
 [encryption]
-DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
 ```
 
 | Parameter | Vrednost | Opombe |
 |---|---|---|
 | `DIGNA_ENCRYPTION_KEY` | Ključ, kodiran v Base64 | Šifrira občutljive vrednosti, shranjene v repozitoriju digna |
 
-!!! warning "Zaščitite config.toml"
+!!! warning "Ustvarite lasten ključ in zaščitite config.toml"
 
-    Ta ključ je fiksna vrednost, enaka v vseh namestitvah digna, in prav on dešifrira
-    občutljive vrednosti v vašem repozitoriju. Dostop do `config.toml` omejite na račun, pod katerim teče
-    digna, datoteko hranite zunaj sistema za nadzor različic in deljenih diskov ter jo izključite iz vsake varnostne kopije,
-    ki je shranjena manj varno kot repozitorij sam.
+    Zgoraj prikazana vrednost je nadomestna vrednost, ne delujoč ključ. Preden digna prvič
+    zaženete, izvedite `./digna crypt gen-key` in nadomestno vrednost zamenjajte s ključem, ki
+    ga ukaz izpiše. Ključ nastavite samo enkrat: če ga pozneje spremenite, postanejo vse
+    skrivnosti, ki so že shranjene v repozitoriju, neberljive. Če vaša namestitev že teče s
+    ključem, ta ključ obdržite.
+
+    Prav ključ dešifrira občutljive vrednosti v vašem repozitoriju. Dostop do `config.toml`
+    omejite na račun, pod katerim teče digna, datoteko hranite zunaj sistema za nadzor različic
+    in deljenih diskov ter jo izključite iz vsake varnostne kopije, ki je shranjena manj varno
+    kot repozitorij sam.
 
 #### Sekcija [logging]
 
@@ -1218,10 +1224,10 @@ sudo cp dashboard_old/dashboard_config.toml dashboard/dashboard_config.toml
     DIGNA_CLEANUP_TIME = "12:00"
 
     [encryption]
-    DIGNA_ENCRYPTION_KEY = 'ycELf6IbcO55dYIZHpPv6kQv/bbnUXoIaHLh2bh1kMg='
+    DIGNA_ENCRYPTION_KEY = 'REPLACE_WITH_KEY_FROM_digna_crypt_gen-key'
     ```
 
-    Dva ključa `[base]` dodajte v svojo obstoječo sekcijo `[base]`, sekcijo `[encryption]` pa dodajte kot novo. Nato iz `[app]` odstranite nastavitvi, ki nista več v uporabi, **`digna_APP_HOST`** in **`digna_APP_PORT`** — naslov in vrata strežnik zdaj dobi iz `digna serve`.
+    Dva ključa `[base]` dodajte v svojo obstoječo sekcijo `[base]`, sekcijo `[encryption]` pa dodajte kot novo in v njej nadomestno vrednost zamenjajte s ključem, ustvarjenim z ukazom `./digna crypt gen-key`. Nato iz `[app]` odstranite nastavitvi, ki nista več v uporabi, **`digna_APP_HOST`** in **`digna_APP_PORT`** — naslov in vrata strežnik zdaj dobi iz `digna serve`.
 
     Kaj počne posamezna nastavitev, je opisano v razdelku [Konfiguracija backend‑a](#backend-configuration).
 
